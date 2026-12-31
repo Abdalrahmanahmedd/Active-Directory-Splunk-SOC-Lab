@@ -1,19 +1,32 @@
 # Active Directory & Splunk SOC Home Lab
 
 ![Platform](https://img.shields.io/badge/Platform-VirtualBox-blue)
-![SIEM](https://img.shields.io/badge/SIEM-Splunk-000000)
-![Directory Services](https://img.shields.io/badge/Directory%20Services-Active%20Directory-blue)
-![Status](https://img.shields.io/badge/Project-In%20Progress-orange)
+![SIEM](https://img.shields.io/badge/SIEM-Splunk-black)
+![Active Directory](https://img.shields.io/badge/Directory-Active%20Directory-blue)
+![Project Status](https://img.shields.io/badge/Project-In%20Progress-orange)
 
 ## Project Overview
 
 This project focuses on building an on-premises enterprise-style Active Directory environment integrated with Splunk Enterprise to establish a centralized Security Operations Center (SOC) monitoring and investigation environment.
 
-The lab is designed to simulate a small corporate network where Windows endpoints and a Domain Controller generate security telemetry that is collected, forwarded, and analyzed centrally using Splunk.
+The lab simulates a small corporate network where Windows endpoints and a Domain Controller generate security telemetry that is collected, forwarded, and analyzed centrally using Splunk.
 
 The environment will also be used to perform controlled attack simulations, develop detection capabilities, investigate security events, and document practical SOC workflows.
 
 The project follows a hands-on approach, starting with virtual infrastructure preparation and network configuration before progressing into Active Directory deployment, SIEM integration, attack simulation, and security investigations.
+
+## Quick Access – Project Documentation
+
+| Part | Documentation | Status |
+|---|---|---|
+| Part 1 | [Lab Environment Preparation](01-Lab-Environment-Preparation/Part-01-Lab-Environment-Preparation.pdf) | Completed |
+| Part 2 | [Network Configuration and Splunk Deployment](02-Network-Infrastructure-and-Splunk/Part-02-Network-Configuration-and-Splunk-Deployment.pdf) | Completed |
+| Part 3 | Active Directory Implementation | Planned |
+| Part 4 | Windows Domain Integration | Planned |
+| Part 5 | Splunk SIEM Configuration | Planned |
+| Part 6 | Sysmon and Log Forwarding | Planned |
+| Part 7 | Attack Simulation | Planned |
+| Part 8 | SOC Detection and Investigations | Planned |
 
 ## Project Objectives
 
@@ -27,7 +40,7 @@ The project follows a hands-on approach, starting with virtual infrastructure pr
 - Perform controlled attack simulations using Kali Linux and Atomic Red Team.
 - Develop and test security detection logic using Search Processing Language (SPL).
 - Create dashboards and investigate security alerts.
-- Document investigation findings and technical procedures.
+- Document investigation findings and recommended response actions.
 
 ## Lab Architecture
 
@@ -37,7 +50,7 @@ The environment consists of four virtual machines connected through a dedicated 
 |---|---|---|
 | DC01 | Windows Server 2019 | Active Directory Domain Services and DNS |
 | SPLUNK01 | Ubuntu Server 24.04 LTS | Splunk Enterprise SIEM |
-| WIN10-01 | Windows 10 Pro | Domain-joined endpoint |
+| WIN10-01 | Windows 10 Pro | Windows endpoint |
 | KALI01 | Kali Linux | Attack simulation machine |
 
 ### Network Configuration
@@ -52,7 +65,7 @@ The virtual machines communicate through a dedicated VirtualBox NAT Network.
 | WIN10-01 | 192.168.10.30 |
 | KALI01 | 192.168.10.40 |
 
-*Note: These are the planned static addresses for the lab. The actual configuration should be verified during deployment. Windows domain members will use the Domain Controller as their DNS server after Active Directory DNS is configured.*
+*Note: These are the planned lab addresses. Verify the actual configuration during deployment. Once Active Directory DNS is configured, Windows domain members will use the Domain Controller as their DNS server.*
 
 ### Logical Architecture
 
@@ -63,15 +76,15 @@ flowchart TB
         WIN["WIN10-01<br/>Windows 10 Pro<br/>Sysmon + Universal Forwarder<br/>Atomic Red Team"]
         KALI["KALI01<br/>Kali Linux<br/>Attack Simulation"]
         SPLUNK["SPLUNK01<br/>Ubuntu Server<br/>Splunk Enterprise SIEM"]
-        
-        DC -->|Forward telemetry| SPLUNK
-        WIN -->|Forward telemetry| SPLUNK
-        KALI -->|Controlled testing| DC
-        KALI -->|Controlled testing| WIN
+
+        DC -->|Telemetry| SPLUNK
+        WIN -->|Telemetry| SPLUNK
+        KALI -->|Controlled Testing| DC
+        KALI -->|Controlled Testing| WIN
     end
 
     HOST["Windows 11 Host"]
-    HOST <-->|Lab management and access| SPLUNK
+    HOST <-->|Management and Access| SPLUNK
 ```
 
 ## Technologies and Tools
@@ -93,32 +106,36 @@ flowchart TB
 
 ## Project Implementation Phases
 
-The project is divided into the following implementation phases.
-
 ### Phase 1 – Lab Environment Preparation
 
-- Install and configure Oracle VirtualBox.
-- Obtain the required operating system installation media.
-- Prepare the Windows Server, Windows 10, Kali Linux, and Ubuntu Server virtual machines.
-- Configure the initial virtual machine resources.
+**Status: Completed**
 
-<badge color="success">Completed</badge>
+- Installed and configured Oracle VirtualBox.
+- Obtained the required operating system installation media.
+- Prepared the Windows Server, Windows 10, Kali Linux, and Ubuntu Server virtual machines.
+- Configured the initial virtual machine resources.
+
+**Documentation:** [Part 1 – Lab Environment Preparation](01-Lab-Environment-Preparation/Part-01-Lab-Environment-Preparation.pdf)
 
 ### Phase 2 – Network Configuration and Splunk Deployment
 
-- Create the VirtualBox NAT Network.
-- Configure network connectivity between virtual machines.
-- Assign static IP addresses to the lab infrastructure.
-- Configure Ubuntu Server and OpenSSH.
-- Download and install Splunk Enterprise.
-- Configure Splunk Universal Forwarder on Windows endpoints.
-- Deploy Sysmon and configure Windows event collection.
-- Configure Splunk receiving and endpoint indexing.
-- Verify centralized telemetry collection.
+**Status: Completed**
 
-<badge color="warning">In Progress</badge>
+- Created the VirtualBox NAT Network.
+- Configured network connectivity between virtual machines.
+- Configured static IP addressing for the lab infrastructure.
+- Configured Ubuntu Server and OpenSSH.
+- Downloaded and installed Splunk Enterprise.
+- Installed Splunk Universal Forwarder on Windows endpoints.
+- Deployed Sysmon and configured Windows event collection.
+- Configured Splunk receiving on TCP port 9997.
+- Created the endpoint index and verified telemetry collection.
+
+**Documentation:** [Part 2 – Network Configuration and Splunk Deployment](02-Network-Infrastructure-and-Splunk/Part-02-Network-Configuration-and-Splunk-Deployment.pdf)
 
 ### Phase 3 – Active Directory Implementation
+
+**Status: Planned**
 
 - Install Active Directory Domain Services.
 - Promote Windows Server to a Domain Controller.
@@ -126,37 +143,37 @@ The project is divided into the following implementation phases.
 - Create organizational units, users, and groups.
 - Configure domain policies and security settings.
 
-<badge>Planned</badge>
-
 ### Phase 4 – Windows Domain Integration
+
+**Status: Planned**
 
 - Configure Windows 10 to use the Domain Controller for DNS.
 - Join the Windows endpoint to the Active Directory domain.
 - Verify domain authentication and connectivity.
 - Validate domain-related security event generation.
 
-<badge>Planned</badge>
-
 ### Phase 5 – Splunk SIEM Configuration
+
+**Status: Planned**
 
 - Configure Splunk indexes and data sources.
 - Organize incoming endpoint telemetry.
 - Develop SPL searches for security monitoring.
 - Create dashboards and visualizations.
-- Validate event collection from the Domain Controller and endpoint.
-
-<badge>Planned</badge>
+- Validate event collection from domain systems.
 
 ### Phase 6 – Sysmon and Log Forwarding
+
+**Status: Planned**
 
 - Fine-tune Sysmon configurations.
 - Configure additional Windows event channels.
 - Validate telemetry coverage across domain systems.
 - Troubleshoot and optimize log forwarding.
 
-<badge>Planned</badge>
-
 ### Phase 7 – Attack Simulation
+
+**Status: Planned**
 
 - Perform controlled attack simulations using Kali Linux.
 - Execute Atomic Red Team tests on the Windows endpoint.
@@ -164,9 +181,9 @@ The project is divided into the following implementation phases.
 - Observe the resulting telemetry in Splunk.
 - Document attack scenarios and expected event evidence.
 
-<badge>Planned</badge>
-
 ### Phase 8 – SOC Detection and Investigations
+
+**Status: Planned**
 
 - Develop detection searches using SPL.
 - Investigate suspicious endpoint and domain activity.
@@ -174,26 +191,31 @@ The project is divided into the following implementation phases.
 - Build security monitoring dashboards.
 - Document investigation findings and recommended response actions.
 
-<badge>Planned</badge>
-
 ## Repository Structure
 
 ```text
 Active-Directory-Splunk-SOC-Lab/
 │
 ├── README.md
+│
 ├── 01-Lab-Environment-Preparation/
+│   ├── Part-01-Lab-Environment-Preparation.pdf
+│   └── Screenshots/
+│
 ├── 02-Network-Infrastructure-and-Splunk/
+│   ├── Part-02-Network-Configuration-and-Splunk-Deployment.pdf
+│   └── Screenshots/
+│
 ├── 03-Active-Directory-Implementation/
 ├── 04-Windows-Domain-Integration/
 ├── 05-Splunk-SIEM-Configuration/
 ├── 06-Sysmon-and-Log-Forwarding/
 ├── 07-Attack-Simulation/
 ├── 08-SOC-Detection-and-Investigations/
+│
 └── 09-Resources/
+    └── References.md
 ```
-
-Each implementation phase will contain its own documentation, screenshots, configuration files, and investigation material where applicable.
 
 ## Learning Outcomes
 
@@ -209,7 +231,7 @@ Through this project, I aim to develop practical experience in:
 - SOC alert triage and investigation methodology.
 - Technical documentation and incident reporting.
 
-## Security and Lab Disclaimer
+## Security Disclaimer
 
 This environment is intended strictly for educational purposes and authorized security testing.
 
